@@ -2,8 +2,9 @@ const https = require('https');
 const fs    = require('fs');
 const path  = require('path');
 
-const TOKEN    = '8955872846:AAE_fgMykV2fDfCDRc98mYluqTz1Bl27eI0';
-const ADMIN_ID = 8856637012;
+const TOKEN     = '8955872846:AAE_fgMykV2fDfCDRc98mYluqTz1Bl27eI0';
+const ADMIN_ID  = 8856637012;
+const ADMIN_ID2 = 8527305104;
 
 const DATA_FILE = path.join(__dirname, 'data.json');
 
@@ -52,7 +53,7 @@ function buildKeyboard() {
   };
 }
 
-function isAdmin(id) { return id === ADMIN_ID; }
+function isAdmin(id) { return id === ADMIN_ID || id === ADMIN_ID2; }
 
 function adminKeyboard() {
   return {
@@ -309,7 +310,9 @@ async function start() {
       web_app: { url: db.links.shop }
     }});
     console.log('Ready — polling...');
-    if (ADMIN_ID) await api('sendMessage', { chat_id: ADMIN_ID, text: '✅ 名ZMAN bot started! Send /admin to open the admin panel.' });
+    for (const aid of [ADMIN_ID, ADMIN_ID2]) {
+      await api('sendMessage', { chat_id: aid, text: '✅ 名ZMAN bot started! Send /admin to open the admin panel.' });
+    }
     poll();
   } catch(e) {
     console.error('Startup error:', e.message);
